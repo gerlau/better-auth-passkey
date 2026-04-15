@@ -1,0 +1,13 @@
+// ./app/page.tsx
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+
+export default async function HomePage() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (session) redirect("/dashboard");      // logged-in users
+  redirect("/authentication");              // logged-out users
+}
